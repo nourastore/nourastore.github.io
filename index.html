@@ -66,7 +66,6 @@ svg { flex-shrink: 0; }
 .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: .03em; white-space: nowrap; }
 .logo span { color: var(--terra); }
 .links { display: none; gap: 2rem; font-size: .9rem; }
-.links a:hover { color: var(--terra); }
 @media (min-width: 768px) { .links { display: flex; } }
 .nav-actions { display: flex; align-items: center; gap: .75rem; }
 .icon-btn { display: flex; position: relative; }
@@ -268,7 +267,6 @@ footer { background: var(--esp); color: var(--al); }
 .section-heading h2 { margin: 0; }
 .section-heading > .muted { max-width: 28rem; margin-bottom: .35rem; }
 .feature-section { padding-bottom: 2.5rem; }
-#wishlistBtn { align-items: center; justify-content: center; font-size: 1.55rem; line-height: 1; width: 2rem; height: 2rem; }
 .wish-nav { color: var(--terra); }
 .product-tools { position: absolute; z-index: 2; top: .65rem; inset-inline-end: .65rem; display: grid; gap: .45rem; }
 .fav-btn { display: grid; place-items: center; width: 2.35rem; height: 2.35rem; border-radius: 50%; background: rgba(250,248,245,.94); color: var(--esp); box-shadow: 0 3px 12px rgba(30,27,24,.12); transition: transform .2s, color .2s, background .2s; }
@@ -297,7 +295,6 @@ footer { background: var(--esp); color: var(--al); }
   .card-head h3 { font-size: 1.05rem; }
   .price-old { font-size: .7rem; }
   .nav-actions { gap: .5rem; }
-  .wish-nav { width: 1.8rem !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -342,6 +339,92 @@ body { transition: background-color .3s ease, color .3s ease; }
 :root[data-theme="dark"] .news-row input { background: rgba(245, 238, 231, .1); color: #f5eee7; }
 :root[data-theme="dark"] .rights { border-color: rgba(245, 238, 231, .12); }
 
+
+/* ===== تعديلات الواجهة: ناف بار، الأنواع، الكاردات، الطقم، الفلاتر ===== */
+:root { --card-bg: #ffffff; --card-shadow: 0 2px 12px rgba(30, 27, 24, .07); }
+:root[data-theme="dark"] { --card-bg: #211d19; --card-shadow: 0 2px 14px rgba(0, 0, 0, .38); }
+
+/* 1) الناف بار: روابط كأزرار عند hover والتركيز، بدون تحريك أو تغيير حجم */
+.links { gap: .25rem; }
+.links a { padding: .4rem .85rem; border-radius: 10px; background-color: transparent; transition: background-color .2s, color .2s; }
+.links a:hover, .links a:focus-visible { background-color: var(--esp); color: var(--al); outline: none; }
+.nav-circle { width: 2.35rem; height: 2.35rem; display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; position: relative; transition: background-color .2s, border-color .2s; }
+.nav-circle:hover { background-color: var(--sand); }
+.nav-circle .count { top: -6px; inset-inline-end: -6px; }
+.theme-btn:hover { transform: none; }
+.wish-nav.has svg { fill: currentColor; }
+@media (max-width: 480px) { .nav-circle { width: 2rem; height: 2rem; } .nav-actions { gap: .3rem; } .nav-in { gap: .5rem; } .lang-btn { padding: .25rem .55rem; } }
+
+/* 2) اختاري طرحتك */
+#types h2 { font-weight: 600; margin-bottom: 1.5rem; }
+.types { gap: 1.25rem; }
+.type-card { width: 100%; background: var(--al); border: 1px solid var(--line); border-radius: 16px; padding: .75rem; gap: .5rem; transition: border-color .2s, box-shadow .2s; }
+.type-card:hover { border-color: var(--terra); box-shadow: 0 8px 24px rgba(30, 27, 24, .1); }
+.type-img { border-radius: 12px; aspect-ratio: 3 / 4; }
+.type-card:hover .type-img { transform: none; }
+.type-card h3 { font-size: 1.4rem; font-weight: 600; margin: .25rem 0 0; }
+
+/* 3) كاردات العروض والمتجر */
+.grid { gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); } }
+.card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 14px; padding: .85rem; box-shadow: var(--card-shadow); display: flex; flex-direction: column; gap: .55rem; }
+.card-img { aspect-ratio: 1 / 1; border-radius: 10px; }
+.card-title { font-size: 1.05rem; line-height: 1.35; margin-top: .15rem; }
+.card-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .5rem; font-size: .95rem; font-weight: 600; }
+.card-price .price-stack { justify-content: flex-start; }
+.card .swatches { margin: 0; }
+.card .sw.on { box-shadow: 0 0 0 2px var(--card-bg), 0 0 0 4px var(--terra); }
+.card .btn { border-radius: 12px; margin-top: auto; padding: .65rem; }
+@media (max-width: 767px) { .card { padding: .6rem; } .card-title { font-size: .95rem; } }
+
+/* 4) أكملي إطلالتك */
+.bundle { display: block; }
+#bundle h2 { font-weight: 700; margin: 0 0 .5rem; }
+.bundle-head { margin-bottom: 1.5rem; }
+.bundle-items { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.bundle-items li { background: var(--card-bg); border: 1px solid var(--line); border-radius: 14px; padding: 1rem; display: grid; gap: .25rem; box-shadow: var(--card-shadow); }
+.bi-name { font-family: var(--fh); font-weight: 600; font-size: 1.05rem; }
+.bi-val { color: var(--terra); font-weight: 600; }
+.bundle-foot .btn, .bm-actions .btn { border-radius: 12px; }
+.bm-title { font-size: 1.6rem; font-weight: 700; margin-bottom: .25rem; }
+.bm-label { margin: 1rem 0 .5rem; font-weight: 600; font-size: .9rem; }
+.bm-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.bm-opt { display: grid; gap: .15rem; text-align: start; border: 1px solid var(--line); border-radius: 12px; padding: .65rem .75rem; background: var(--card-bg); transition: border-color .2s, background-color .2s; }
+.bm-opt b { color: var(--terra); font-weight: 600; font-size: .85rem; }
+.bm-opt.on { border-color: var(--terra); box-shadow: 0 0 0 1px var(--terra); }
+#bundleModal .sum { margin-top: 1rem; }
+.bm-actions { display: flex; gap: .75rem; margin-top: 1.25rem; }
+.bm-actions .btn { flex: 1; }
+#bundleModal .sw.on { box-shadow: 0 0 0 2px var(--al), 0 0 0 4px var(--terra); }
+
+/* 5) الفلاتر: القوائم والسهم */
+.f-item select, .color-menu summary {
+  -webkit-appearance: none; appearance: none; cursor: pointer; list-style: none;
+  border: 1px solid var(--line); border-radius: 10px; background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231E1B18' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 8px center;
+  padding: .4rem 30px .4rem 8px; line-height: 1.4; min-height: 2.2rem; display: block;
+}
+[dir='rtl'] .f-item select, [dir='rtl'] .color-menu summary { background-position: left 8px center; padding: .4rem 8px .4rem 30px; }
+:root[data-theme="dark"] .f-item select, :root[data-theme="dark"] .color-menu summary {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23F5EEE7' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.color-menu { position: relative; }
+.color-menu summary::-webkit-details-marker { display: none; }
+.color-menu .chips { position: absolute; z-index: 6; top: calc(100% + 6px); inset-inline-start: 0; width: max-content; max-width: min(320px, 86vw); background: var(--card-bg); border: 1px solid var(--line); border-radius: 12px; padding: .65rem; box-shadow: 0 10px 30px rgba(30, 27, 24, .16); }
+.color-menu .mini-chip { background: var(--sand); }
+
+
+.theme-toggle { position: relative; width: 3.1rem; height: 1.75rem; border-radius: 999px; border: 1px solid var(--line); background: var(--sand); flex: none; transition: background .25s; padding: 0; }
+.theme-toggle .knob { position: absolute; top: 2px; inset-inline-start: 2px; width: calc(1.75rem - 6px); height: calc(1.75rem - 6px); border-radius: 50%; background: var(--esp); color: var(--al); display: grid; place-items: center; transition: inset-inline-start .25s; }
+:root[data-theme="dark"] .theme-toggle { background: #3a332c; }
+:root[data-theme="dark"] .theme-toggle .knob { inset-inline-start: calc(100% - 1.75rem + 2px); background: var(--al); color: var(--esp); }
+.theme-toggle:hover, .theme-toggle:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; transform: none; }
+@media (max-width: 480px) { .theme-toggle { width: 2.7rem; height: 1.55rem; } .theme-toggle .knob { width: calc(1.55rem - 6px); height: calc(1.55rem - 6px); } :root[data-theme="dark"] .theme-toggle .knob { inset-inline-start: calc(100% - 1.55rem + 2px); } }
+
+.nav-circle { display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.nav-circle > span[data-ic] { display: flex; align-items: center; justify-content: center; line-height: 0; width: 100%; height: 100%; }
+.nav-circle svg { display: block; margin: 0; }
 </style>
 </head>
 <body>
@@ -360,9 +443,9 @@ body { transition: background-color .3s ease, color .3s ease; }
         <input id="search" class="search" data-tp="search">
         <button id="searchBtn" class="icon-btn" aria-label="search"><span data-ic="search"></span></button>
         <button id="langBtn" class="lang-btn">EN | عربي</button>
-        <button id="themeBtn" class="theme-btn" aria-label="Switch to dark mode" title="Switch to dark mode"></button>
-        <button id="wishlistBtn" class="icon-btn wish-nav" aria-label="Wishlist" title="Wishlist">♡<b id="wishCount" class="count"></b></button>
-        <button id="cartBtn" class="icon-btn" aria-label="cart"><span data-ic="bag"></span><b id="count" class="count"></b></button>
+        <button id="themeBtn" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"></button>
+        <button id="wishlistBtn" class="icon-btn nav-circle wish-nav" aria-label="Wishlist" title="Wishlist"><span data-ic="heart"></span><b id="wishCount" class="count"></b></button>
+        <button id="cartBtn" class="icon-btn nav-circle" aria-label="cart"><span data-ic="cart"></span><b id="count" class="count"></b></button>
       </div>
     </div>
   </header>
@@ -401,7 +484,7 @@ body { transition: background-color .3s ease, color .3s ease; }
       <h2 data-t="shop_title"></h2>
       <div class="chips" id="fabChips"></div>
       <div class="filters">
-        <div class="chips" id="colorChips"></div>
+        <details class="color-menu" id="colorMenu"><summary><span data-t="color"></span></summary><div class="chips" id="colorChips"></div></details>
         <label class="f-item"><span data-t="min_price"></span>
           <input type="range" id="minPrice" min="250" max="600" step="10" value="250"><b id="minVal">250</b>
         </label>
@@ -461,6 +544,7 @@ body { transition: background-color .3s ease, color .3s ease; }
 
   <!-- ===== النوافذ ===== -->
   <div class="overlay" id="quickOv"><div class="modal wide" id="quickBox"></div></div>
+  <div class="overlay" id="bundleOv"><div class="modal" id="bundleModal"></div></div>
   <div class="overlay side" id="cartOv"><aside class="drawer" id="cartBox"></aside></div>
 
   <script>
@@ -601,6 +685,10 @@ const ICONS = {
   star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
   msg: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
   check: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  cart: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
 };
 const ic = (name, size = 20, fill = 'none') =>
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
@@ -722,26 +810,37 @@ function bundleInfo() {
 }
 
 function renderBundle() {
-  const { p, c, sum, total, image } = bundleInfo(), out = left(p.id) === 0;
   $('#bundleBox').innerHTML = `
-    <div class="bundle-img">${img(image, pick(p.name), c.hex, 'fill')}</div>
-    <div class="stack">
-      <h2>${t('b_title')}</h2>
-      <p class="muted">${t('b_sub')}</p>
-      <label class="field"><span>${t('b_hijab')}</span>
-        <select class="input" id="bundleSel">
-          ${PRODUCTS.map((x) => `<option value="${x.id}" ${x.id === p.id ? 'selected' : ''}>${esc(pick(x.name))} — ${money(x.price)}</option>`).join('')}
-        </select>
-      </label>
-      <div class="inline">${p.colors.map((x, i) => swatch(x, x === c, `data-bci="${i}"`, 'width:28px;height:28px')).join('')}</div>
-      <ul class="sum">
-        <li><span>${pick(p.name)}</span><span>${money(p.price)}</span></li>
-        <li><span>${t('b_cap')} (${pick(c.n)})</span><span>${money(UNDERCAP)}</span></li>
-        <li><span>${t('b_pins')}</span><span>${money(PINS)}</span></li>
-        <li class="save"><span>${t('b_save')}</span><span>${money(sum - total)}</span></li>
-        <li class="tot"><span>${t('b_total')}</span><span>${money(total)}</span></li>
-      </ul>
-      <button class="btn btn-dark full" id="bundleAdd" ${out ? 'disabled' : ''}>${out ? t('sold_out') : t('b_add')}</button>
+    <div class="bundle-head"><h2>${t('b_title')}</h2><p class="muted">${t('b_sub')}</p></div>
+    <ul class="bundle-items">
+      <li><span class="bi-name">${t('b_hijab_item')}</span><span class="bi-val">${t('b_choice')}</span></li>
+      <li><span class="bi-name">${t('b_cap')}</span><span class="bi-val">${money(UNDERCAP)}</span></li>
+      <li><span class="bi-name">${t('b_pins')}</span><span class="bi-val">${money(PINS)}</span></li>
+      <li><span class="bi-name">${t('b_disc')}</span><span class="bi-val">${Math.round(BUNDLE_OFF * 100)}${S.lang === 'ar' ? '٪' : '%'}</span></li>
+    </ul>
+    <div class="bundle-foot"><button class="btn btn-dark" id="bundleAdd">${t('b_add')}</button></div>`;
+}
+
+function renderBundleModal() {
+  const { p, c, sum, total } = bundleInfo(), out = left(p.id) === 0;
+  $('#bundleModal').innerHTML = `
+    <button class="close" data-close aria-label="${t('close')}">${ic('x', 18)}</button>
+    <h3 class="bm-title">${t('b_title')}</h3>
+    <p class="muted">${t('b_pick')}</p>
+    <p class="bm-label">${t('b_hijab')}</p>
+    <div class="bm-opts">${PRODUCTS.map((x) => `<button class="bm-opt ${x.id === p.id ? 'on' : ''}" data-bpid="${x.id}"><span>${esc(pick(x.name))}</span><b>${money(x.price)}</b></button>`).join('')}</div>
+    <p class="bm-label">${t('color')}: ${pick(c.n)}</p>
+    <div class="inline">${p.colors.map((x, i) => swatch(x, x === c, `data-bci="${i}"`, 'width:28px;height:28px')).join('')}</div>
+    <ul class="sum">
+      <li><span>${pick(p.name)}</span><span>${money(p.price)}</span></li>
+      <li><span>${t('b_cap')} (${pick(c.n)})</span><span>${money(UNDERCAP)}</span></li>
+      <li><span>${t('b_pins')}</span><span>${money(PINS)}</span></li>
+      <li class="save"><span>${t('b_save')}</span><span>${money(sum - total)}</span></li>
+      <li class="tot"><span>${t('b_total')}</span><span>${money(total)}</span></li>
+    </ul>
+    <div class="bm-actions">
+      <button class="btn btn-line" data-close>${t('b_cancel')}</button>
+      <button class="btn btn-dark" id="bundleConfirm" ${out ? 'disabled' : ''}>${out ? t('sold_out') : t('b_confirm')}</button>
     </div>`;
 }
 
@@ -839,9 +938,12 @@ document.addEventListener('click', (e) => {
   if ((b = on('[data-fab]'))) { S.fabric = b.dataset.fab; return renderCatalog(); }
   if ((b = on('[data-color]'))) { S.color = b.dataset.color; return renderCatalog(); }
   if ((b = on('[data-type]'))) { S.fabric = b.dataset.type; renderCatalog(); return $('#collection').scrollIntoView({ behavior: 'smooth' }); }
-  if ((b = on('[data-bci]'))) { S.bundle.ci = +b.dataset.bci; return renderBundle(); }
-  if (on('#bundleAdd')) {
+  if ((b = on('[data-bci]'))) { S.bundle.ci = +b.dataset.bci; return renderBundleModal(); }
+  if ((b = on('[data-bpid]'))) { S.bundle = { pid: b.dataset.bpid, ci: 0 }; return renderBundleModal(); }
+  if (on('#bundleAdd')) { renderBundleModal(); return openOv('bundleOv'); }
+  if (on('#bundleConfirm')) {
     const { p, c, total, image } = bundleInfo();
+    closeOv($('#bundleOv'));
     return addItem({
       key: `bundle-${p.id}-${c.n.en}`, pid: p.id, color: c.n, price: total, img: image,
       name: { en: `${T.b_name[0]}: ${p.name.en}`, ar: `${T.b_name[1]}: ${p.name.ar}` },
@@ -898,7 +1000,7 @@ document.addEventListener('keydown', (e) => {
    NOURA local enhancements: offers, combined filters, wishlist & viewed history
    All customer state stays in this browser's localStorage.
    ===================================================== */
-const SALE_RATE = { gel: 0.15, crepe: 0.10, modal: 0.12 };
+const SALE_RATE = { gel: 0.15, crepe: 0.10, thai: 0.10, modal: 0.12 };
 const PRODUCT_SIZE = '200 × 75 cm';
 Object.assign(T, {
   nav_offers: ['Offers', 'العروض'], offers_kicker: ['A little something special', 'اختيارات بسعر ألطف'],
@@ -910,7 +1012,10 @@ Object.assign(T, {
   empty_wishlist: ['Save a piece you love with the heart button.', 'احفظي ما يعجبكِ بالضغط على رمز القلب.'],
   local_only: ['This cart is saved only in this browser. No order or payment is submitted.', 'السلة محفوظة في هذا المتصفح فقط؛ لا يتم إرسال طلب أو دفع.'],
   continue_shopping: ['Continue shopping', 'تابعي التسوق'], color: ['Color', 'اللون'],
-  switch_dark: ['Switch to dark mode', 'التبديل للوضع الداكن'], switch_light: ['Switch to light mode', 'التبديل للوضع الفاتح']
+  switch_dark: ['Switch to dark mode', 'التبديل للوضع الداكن'], switch_light: ['Switch to light mode', 'التبديل للوضع الفاتح'],
+  b_hijab_item: ['Hijab', 'الحجاب'], b_choice: ['Your choice', 'حسب اختيارك'], b_disc: ['Set discount', 'خصم الطقم'],
+  b_pick: ['Choose your hijab and color, then confirm.', 'اختاري الطرحة واللون ثم أكدي الإضافة.'],
+  b_confirm: ['Confirm & add to cart', 'تأكيد وإضافة للسلة'], b_cancel: ['Cancel', 'إلغاء']
 });
 S.minPrice = 250;
 S.size = 'all';
@@ -924,7 +1029,8 @@ function applyTheme() {
   const button = $('#themeBtn');
   if (button) {
     const dark = S.theme === 'dark';
-    button.innerHTML = ic(dark ? 'sun' : 'moon', 18);
+    button.innerHTML = `<span class="knob">${ic(dark ? 'sun' : 'moon', 14)}</span>`;
+    button.setAttribute('role', 'switch'); button.setAttribute('aria-checked', dark ? 'true' : 'false');
     button.setAttribute('aria-label', t(dark ? 'switch_light' : 'switch_dark'));
     button.title = t(dark ? 'switch_light' : 'switch_dark');
   }
@@ -959,9 +1065,10 @@ function card(p, scope = 'catalog') {
       <button class="fav-btn ${isFav ? 'active' : ''}" data-wish="${p.id}" aria-label="${isFav ? (S.lang === 'ar' ? 'إزالة من المفضلة' : 'Remove from wishlist') : (S.lang === 'ar' ? 'أضيفي للمفضلة' : 'Add to wishlist')}" aria-pressed="${isFav}">${ic('star', 19, isFav ? 'currentColor' : 'none')}</button>
       <button class="quick-btn" data-quick="${p.id}">${ic('eye', 14)} ${t('quick')}</button>
     </div>
-    <div class="card-head"><h3>${esc(pick(p.name))}</h3><p>${formatPrice(p)}</p></div>
-    <div class="swatches">${p.colors.map((x, i) => swatch(x, i === ci, `data-card="${key}" data-ci="${i}"`)).join('')}</div>
+    <h3 class="card-title">${esc(pick(p.name))}</h3>
+    <div class="card-price">${formatPrice(p)}</div>
     <p class="size-note">${esc(PRODUCT_SIZE)}</p>
+    <div class="swatches">${p.colors.map((x, i) => swatch(x, i === ci, `data-card="${key}" data-ci="${i}"`)).join('')}</div>
     <button class="btn btn-dark full" data-add="${p.id}" ${out ? 'disabled' : ''}>${out ? t('sold_out') : t('add')}</button>
   </article>`;
 }
@@ -1027,6 +1134,7 @@ function openQuick(id) {
 }
 function renderPersonalSections() {
   $('#wishCount').textContent = S.wishlist.length || '';
+  $('#wishlistBtn').classList.toggle('has', S.wishlist.length > 0);
   const wished = S.wishlist.map(find).filter(Boolean);
   $('#wishlist').hidden = !wished.length;
   $('#wishlistGrid').innerHTML = wished.length ? wished.map((p) => card(p, 'wishlist')).join('') : `<p class="empty">${t('empty_wishlist')}</p>`;
@@ -1048,6 +1156,9 @@ document.addEventListener('click', (e) => {
     e.preventDefault(); e.stopImmediatePropagation(); S.query = ''; S.fabric = 'all'; S.color = 'all'; S.minPrice = 250; S.max = 600; S.size = 'all';
     const search = $('#search'); if (search) search.value = ''; S.sort = $('#sort').value; renderCatalog(); return;
   }
+});
+document.addEventListener('click', (e) => {
+  const menu = $('#colorMenu'); if (menu && menu.open && !menu.contains(e.target)) menu.open = false;
 });
 document.addEventListener('input', (e) => {
   if (e.target.id === 'minPrice') { S.minPrice = Math.min(+e.target.value, S.max); renderCatalog(); }
